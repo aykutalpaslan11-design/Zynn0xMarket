@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05090d;
+  --surface: #09131b;
+  --surface-raised: #0c1921;
+  --foreground: #eafbff;
+  --muted: #8299a3;
+  --cyan: #00e5ff;
+  --cyan-soft: #00afcb;
+  --line: rgba(0, 229, 255, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse at 74% 8%, rgba(0, 126, 158, 0.13), transparent 34rem),
+    radial-gradient(ellipse at 5% 34%, rgba(0, 75, 96, 0.1), transparent 30rem),
+    var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+::selection { color: #031014; background: var(--cyan); }
+
+.page-grid {
+  background-image: linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.glass-panel {
+  border: 1px solid rgba(126, 224, 240, 0.12);
+  background: linear-gradient(145deg, rgba(13, 30, 39, 0.86), rgba(7, 17, 24, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 18px 70px rgba(0,0,0,.24);
+  backdrop-filter: blur(18px);
+}
+.hero-glow { box-shadow: 0 0 70px rgba(0, 229, 255, .16), inset 0 0 40px rgba(0, 229, 255, .04); }
+.scanline { background: linear-gradient(90deg, transparent, rgba(0, 229, 255, .24), transparent); }
+.text-gradient { background: linear-gradient(100deg, #f3fdff 7%, #8df5ff 48%, #00c6e4 100%); background-clip: text; -webkit-text-fill-color: transparent; }
+.focus-ring:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-slow { animation: float 8s ease-in-out infinite; }
+  .pulse-soft { animation: pulse 5s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes pulse { 0%, 100% { opacity: .46; } 50% { opacity: .88; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
