@@ -46,15 +46,23 @@ Vercel provides a free `your-project.vercel.app` address. That's a hosted subdom
 
 ## First administrator
 
-After creating and confirming your first account, use the Supabase SQL Editor to assign the initial owner role. Replace the placeholder with that account's user ID from Supabase Auth:
+After creating and confirming your owner account through the deployed website:
+
+1. Apply both files in `supabase/migrations` using the Supabase SQL Editor or `supabase db push`.
+2. Open **Supabase Dashboard → SQL Editor**.
+3. Run this query, replacing the email with the account you registered:
 
 ```sql
 INSERT INTO public.admin_roles (user_id, role, assigned_by)
-VALUES ('your-user-id', 'owner', NULL)
+SELECT id, 'owner', NULL
+FROM auth.users
+WHERE email = 'your-account@example.com'
 ON CONFLICT (user_id) DO UPDATE SET role = EXCLUDED.role;
 ```
 
-The database trigger syncs this role to the profile. Only grant the owner role to an account you control.
+The database trigger automatically updates the matching profile role. Sign out and sign back in after assigning the role, then open `/admin`.
+
+Only grant the owner role to an account you control.
 
 ## Optional Roblox account linking
 
