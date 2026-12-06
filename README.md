@@ -32,6 +32,8 @@ The app runs locally with `npm run dev`; to make it public, deploy the project t
 3. Add the same environment variables from `.env.local` in Netlify's **Site configuration → Environment variables** settings. Keep secret keys out of GitHub.
 4. Deploy, then update Supabase Auth's allowed redirect URLs to include the Netlify website address.
 
+The `netlify.toml` file pins the build as a Next.js app and enables Netlify's Next.js runtime. If Netlify still shows `Site not found`, open the Netlify deploy page and verify that a deployment completed successfully; a generated `.netlify.app` URL is created after the first successful deployment, not before it.
+
 Netlify provides a free `your-project.netlify.app` address. Connect a purchased custom domain from Netlify's domain settings.
 
 ### Vercel
