@@ -8,7 +8,7 @@ Requirements: Node.js 20.9 or newer, npm, a Supabase project, and the Supabase C
 
 1. Install dependencies with `npm ci`.
 2. Copy `.env.example` to `.env.local` in the project root (`Copy-Item .env.example .env.local` in Windows PowerShell).
-3. Replace the example values with your Supabase project URL and publishable key. In Supabase, find a server-side key under **Project Settings → API Keys**: newer projects may call it a **secret key**, while older projects show **service_role**. Put either key in `SUPABASE_SERVICE_ROLE_KEY`. It bypasses Row Level Security, so keep it server-side and never add a `NEXT_PUBLIC_` prefix.
+3. Replace the example values with your Supabase project URL and publishable key. The app accepts either the lowercase names shown in `.env.example` or the uppercase `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` names. In Supabase, find a server-side key under **Project Settings → API Keys**: newer projects may call it a **secret key**, while older projects show **service_role**. Put either key in `SUPABASE_SERVICE_ROLE_KEY`. It bypasses Row Level Security, so keep it server-side and never add a `NEXT_PUBLIC_` prefix.
 4. Apply the database schema with the Supabase CLI:
 
    ```sh
@@ -29,7 +29,7 @@ The app runs locally with `npm run dev`; to make it public, deploy the project t
 
 1. Push the project to GitHub and import it in Netlify, or run `npm run deploy:netlify` from a signed-in Netlify CLI session.
 2. Keep the Netlify build command and publish directory from `netlify.toml`.
-3. Add the same environment variables from `.env.local` in Netlify's **Site configuration → Environment variables** settings. Keep secret keys out of GitHub.
+3. Add `next_public_supabase_url` and `next_public_supabase_publishable_key` (or their uppercase `NEXT_PUBLIC_...` equivalents) in Netlify's **Site configuration → Environment variables** settings. Set the values from your Supabase project and keep secret keys out of GitHub.
 4. Deploy, then update Supabase Auth's allowed redirect URLs to include the Netlify website address.
 
 The `netlify.toml` file pins the build as a Next.js app and enables Netlify's Next.js runtime. If Netlify still shows `Site not found`, open the Netlify deploy page and verify that a deployment completed successfully; a generated `.netlify.app` URL is created after the first successful deployment, not before it.
